@@ -596,6 +596,9 @@ class WinPilotOrchestrator:
                 else:
                     name = "write_to_application"
                     args = {"text": text}
+        elif action == "get_system_stats":
+            name = "get_system_stats"
+            args = {}
         elif action == "save_document":
             name = "libreoffice_save_document"
             args = {}
