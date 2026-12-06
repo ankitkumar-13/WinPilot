@@ -154,6 +154,17 @@ class CommandParser:
             out = self._clean_target(export_match.group(1)) if export_match.group(1) else None
             return Command("export_pdf", {"output_path": out} if out else {})
 
+        stats_match = re.fullmatch(
+            r"(?:show|display|get|check)\s+"
+            r"(?:(?:me|the|my)\s+)?"
+            r"(?:(?:windows|system)\s+)?"
+            r"(?:stats|statistics)",
+            command,
+            flags=re.IGNORECASE,
+        )
+        if stats_match:
+            return Command("get_system_stats", {})
+            
         logger.debug("Could not parse command: %s", command)
         return self._unknown_command()
 
